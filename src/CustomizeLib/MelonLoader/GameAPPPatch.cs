@@ -108,12 +108,6 @@ public static class GameAPPPatch
 
 		try
 		{
-			if (CustomCore.CustomParticles.Count > 0 && (int)Enumerable.Max<ParticleType>(Enumerable.DefaultIfEmpty<ParticleType>((System.Collections.Generic.IEnumerable<ParticleType>)CustomCore.CustomParticles.Keys)) + 1 >= GameAPP.particlePrefab.Length)
-			{
-				long num = (long)Enumerable.Max<ParticleType>(Enumerable.DefaultIfEmpty<ParticleType>((System.Collections.Generic.IEnumerable<ParticleType>)CustomCore.CustomParticles.Keys));
-				Il2CppReferenceArray<GameObject> particlePrefab = new Il2CppReferenceArray<GameObject>(num + 1);
-				GameAPP.particlePrefab = particlePrefab;
-			}
 			if (CustomCore.CustomSprites.Count > 0 && Enumerable.Max(Enumerable.DefaultIfEmpty<int>((System.Collections.Generic.IEnumerable<int>)CustomCore.CustomSprites.Keys)) + 1 >= GameAPP.spritePrefab.Length)
 			{
 				long num2 = Enumerable.Max((System.Collections.Generic.IEnumerable<int>)CustomCore.CustomSprites.Keys);
@@ -286,7 +280,6 @@ public static class GameAPPPatch
 			while (enumerator8.MoveNext())
 			{
 				KeyValuePair<ParticleType, GameObject> current7 = enumerator8.Current;
-				GameAPP.particlePrefab[(int)current7.Key] = current7.Value;
 				GameAPP.resourcesManager.particlePrefabs[current7.Key] = current7.Value;
 				if (!GameAPP.resourcesManager.allParticles.Contains(current7.Key))
 				{

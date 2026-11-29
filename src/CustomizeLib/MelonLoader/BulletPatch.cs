@@ -7,7 +7,7 @@ namespace CustomizeLib.MelonLoader;
 [HarmonyPatch(typeof(Bullet))]
 public static class BulletPatch
 {
-	[HarmonyPatch("Update")]
+	[HarmonyPatch(nameof(Bullet.Tick))]
 	[HarmonyPostfix]
 	public static void PrePostionUpdate(Bullet __instance)
 	{

@@ -2,6 +2,10 @@
 
 [Version française](CHANGELOG_FR.md)
 
+## 4.2.0-ml.1
+
+Support for PvZ Fusion 4.2 with MelonLoader 0.7.3. See the [release notes](docs/release-4.2.0-ml.1.md).
+
 ## 4.0.5.2-ml.5 — 2026-10-18
 
 - Updated game references and runtime metadata for PvZ Fusion 4.0.5.2.

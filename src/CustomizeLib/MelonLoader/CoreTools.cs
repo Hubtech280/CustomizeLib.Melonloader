@@ -359,7 +359,7 @@ public static class CoreTools
 
 
 
-		GameObject result = CreateParticle.SetParticle(CustomCore.CustomCherryStartID + (int)bombType, (Vector3)v, 11, true);
+		GameObject result = ParticleBridge.Spawn((ParticleType)(CustomCore.CustomCherryStartID + (int)bombType), (Vector3)v, 11, true);
 		if (shake)
 		{
 			ScreenShake.TriggerShake(0.15f);
@@ -411,12 +411,13 @@ public static class CoreTools
 		GameObject gameObject = null;
 		if (CustomCore.CustomCherrys.ContainsKey(bombType))
 		{
-			gameObject = CreateParticle.SetParticle(CustomCore.CustomCherryStartID + (int)bombType, (Vector3)v, 11, true);
+			gameObject = ParticleBridge.Spawn((ParticleType)(CustomCore.CustomCherryStartID + (int)bombType), (Vector3)v, 11, true);
 			GameAPP.PlaySound(soundID, volume, pitch);
 		}
 		else
 		{
-			gameObject = (((int)bombType == 1) ? CreateParticle.SetParticle(3, (Vector3)v, 11, true).gameObject : (((int)bombType == 2 || (int)bombType == 5) ? CreateParticle.SetParticle(14, (Vector3)v, 11, true).gameObject : (((int)bombType != 3) ? CreateParticle.SetParticle(2, (Vector3)v, 11, true).gameObject : CreateParticle.SetParticle(100, (Vector3)v, 11, true).gameObject)));
+			int legacyEffect = (int)bombType switch { 1 => 3, 2 or 5 => 14, 3 => 100, _ => 2 };
+			gameObject = ParticleBridge.SpawnLegacy(legacyEffect, (Vector3)v, 11, true);
 			GameAPP.PlaySound(soundID, volume, pitch);
 		}
 		if (shake)

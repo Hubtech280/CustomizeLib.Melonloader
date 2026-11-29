@@ -1,6 +1,5 @@
 using System;
-using BepInEx.Core.Logging.Interpolation;
-using BepInEx.Logging;
+using System.Runtime.CompilerServices;
 using CustomizeLib.MelonLoader.ExtensionData.Basic;
 using HarmonyLib;
 using UnityEngine;
@@ -21,6 +20,12 @@ public static class TravelLookBuffPatch
 	[HarmonyPatch("SetBuff")]
 	[HarmonyPostfix]
 	public static void PostSetBuff(TravelLookBuff __instance)
+	{
+		ApplyBuffDisplay(__instance);
+	}
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static void ApplyBuffDisplay(TravelLookBuff __instance)
 	{
 
 
@@ -114,22 +119,19 @@ public static class TravelLookBuffPatch
 		}
 		catch (ArgumentException ex)
 		{
-			ArgumentException ex2 = ex;
-			ManualLogSource cLogger = CustomCore.CLogger;
-			bool flag = default(bool);
-			BepInExWarningLogInterpolatedStringHandler val3 = new BepInExWarningLogInterpolatedStringHandler(12, 1, ref flag);
-			if (flag)
-			{
-				((BepInExLogInterpolatedStringHandler)val3).AppendLiteral("StackTrace: ");
-				((BepInExLogInterpolatedStringHandler)val3).AppendFormatted<string>(((System.Exception)(object)ex2).StackTrace);
-			}
-			cLogger.LogWarning(val3);
+			CustomCore.CLogger.LogWarning("Travel buff display: " + ex.Message);
 		}
 	}
 
 	[HarmonyPatch("OnMouseUpAsButton")]
 	[HarmonyPrefix]
 	public static bool PreOnMouseUpAsButton(TravelLookBuff __instance)
+	{
+		return HandleBuffClick(__instance);
+	}
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static bool HandleBuffClick(TravelLookBuff __instance)
 	{
 
 
@@ -201,16 +203,7 @@ public static class TravelLookBuffPatch
 			}
 			catch (ArgumentException ex)
 			{
-				ArgumentException ex2 = ex;
-				ManualLogSource cLogger = CustomCore.CLogger;
-				bool flag2 = default(bool);
-				BepInExWarningLogInterpolatedStringHandler val3 = new BepInExWarningLogInterpolatedStringHandler(12, 1, ref flag2);
-				if (flag2)
-				{
-					((BepInExLogInterpolatedStringHandler)val3).AppendLiteral("StackTrace: ");
-					((BepInExLogInterpolatedStringHandler)val3).AppendFormatted<string>(((System.Exception)(object)ex2).StackTrace);
-				}
-				cLogger.LogWarning(val3);
+				CustomCore.CLogger.LogWarning("Travel buff display: " + ex.Message);
 			}
 		}
 		if (flag)

@@ -15,7 +15,7 @@ public static class BoardActionPatch
 
 		if (CustomCore.CustomCherrys.ContainsKey(bombType) && (UnityEngine.Object)(object)__instance != null)
 		{
-			CreateParticle.SetParticle(CustomCore.CustomCherryStartID + (int)bombType, (Vector3)v, 11, true);
+			ParticleBridge.Spawn((ParticleType)(CustomCore.CustomCherryStartID + (int)bombType), (Vector3)v, 11, true);
 			ScreenShake.TriggerShake(0.15f);
 			GameAPP.PlaySound(40, 0.5f, 1f);
 			BombCherry val = new BombCherry();

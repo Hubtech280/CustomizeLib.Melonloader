@@ -22,7 +22,7 @@ using UnityEngine;
 
 namespace CustomizeLib.MelonLoader;
 
-[BepInPlugin("salmon.inf75.pvzcustomization", "CustomizeLib.MelonLoader", "4.1.0-ml.1")]
+[BepInPlugin("salmon.inf75.pvzcustomization", "CustomizeLib.MelonLoader", "4.2.0-ml.1")]
 public class CustomCore : BasePlugin
 {
 	public static class TypeMgrExtra
@@ -3163,7 +3163,23 @@ public class CustomCore : BasePlugin
 		ClassInjector.RegisterTypeInIl2Cpp<SaveMaterial>();
 		ClassInjector.RegisterTypeInIl2Cpp<SelectCustomPlants>();
 		SkinBehaviourMgr.Init();
-		HarmonyInstance.PatchAll(Assembly.GetExecutingAssembly());
+		foreach (var patchType in Assembly.GetExecutingAssembly().GetTypes())
+		{
+			if (!Attribute.IsDefined(patchType, typeof(HarmonyPatch))) continue;
+			Log.LogInfo("[4.2 patch] " + patchType.FullName);
+			if (patchType == typeof(TravelLookBuffPatch))
+			{
+				Log.LogInfo("[4.2 patch] TravelLookBuff.SetBuff");
+				HarmonyInstance.Patch(AccessTools.Method(typeof(TravelLookBuff), "SetBuff"),
+					prefix: new HarmonyMethod(typeof(TravelLookBuffPatch), nameof(TravelLookBuffPatch.PreSetBuff)),
+					postfix: new HarmonyMethod(typeof(TravelLookBuffPatch), nameof(TravelLookBuffPatch.PostSetBuff)));
+				Log.LogInfo("[4.2 patch] TravelLookBuff.OnMouseUpAsButton");
+				HarmonyInstance.Patch(AccessTools.Method(typeof(TravelLookBuff), "OnMouseUpAsButton"),
+					prefix: new HarmonyMethod(typeof(TravelLookBuffPatch), nameof(TravelLookBuffPatch.PreOnMouseUpAsButton)));
+				continue;
+			}
+			HarmonyInstance.CreateClassProcessor(patchType).Patch();
+		}
 		InitCoreData();
 		MapValue.InitDatas();
 		HookCall.RegisterTypes();

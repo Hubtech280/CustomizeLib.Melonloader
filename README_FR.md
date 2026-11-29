@@ -1,16 +1,16 @@
-# CustomizeLib.MelonLoader 4.1.0-ml.1
+# CustomizeLib.MelonLoader 4.2.0-ml.1
 
-Port non officiel de CustomizeLib pour **PvZ Fusion 4.1**, **MelonLoader 0.7.3**, **IL2CPP** et **.NET 6**.
+Port non officiel de CustomizeLib pour **PvZ Fusion 4.2**, **MelonLoader 0.7.3**, **IL2CPP** et **.NET 6**.
 
 [English version](README.md)
 
 > CustomizeLib original par **Infinite75**. Port MelonLoader maintenu par **Hubtech280**.
 
-Le port ne nécessite pas BepInEx. Voir le [rapport de validation 4.1](docs/2026-11-10-fusion41.md) pour les limites et les tests.
+Le port ne nécessite pas BepInEx. Voir le [rapport de validation 4.1](docs/release-4.2.0-ml.1.md) pour les limites et les tests.
 
 ## Installation
 
-1. Installe MelonLoader 0.7.3 sur PvZ Fusion 4.1.
+1. Installe MelonLoader 0.7.3 sur PvZ Fusion 4.2.
 2. Lance une première fois le jeu pour générer `MelonLoader/Il2CppAssemblies`.
 3. Retire toute ancienne copie BepInEx ou MelonLoader de CustomizeLib.
 4. Copie `CustomizeLib.MelonLoader.dll` dans le dossier `Mods` du jeu.
