@@ -28,7 +28,8 @@ public static class MoneyPatch
 				CustomCore.SuperSkills[plant.thePlantType].Item2.Invoke(plant);
 				plant.AnimSuperShoot();
 				__instance.UsedEvent(plant.thePlantColumn, plant.thePlantRow, num);
-				__instance.OtherSuperSkill(plant);
+				// 4.3 forwards the same paid cost to linked native super skills.
+				__instance.OtherSuperSkill(plant, num);
 			}
 			return false;
 		}

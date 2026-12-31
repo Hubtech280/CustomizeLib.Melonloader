@@ -31,7 +31,7 @@ public class SelectCustomPlants : MonoBehaviour
 	public static void InitButton()
 	{
 
-		Console.OutputEncoding = Encoding.UTF8;
+		// UI creation must not depend on a visible console handle.
 		if (!((Object)(object)board == null))
 		{
 			GameObject gameObject = null;

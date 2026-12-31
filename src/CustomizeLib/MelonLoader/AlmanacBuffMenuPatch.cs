@@ -283,13 +283,8 @@ public static class AlmanacBuffMenuPatch
 		}
 		Action val8 = (Action)delegate
 		{
-			__instance.SetAllCards(false);
-			var enumerator4 = list.GetEnumerator();
-			while (enumerator4.MoveNext())
-			{
-				AlmanacCardUI current2 = enumerator4.Current;
-				((Component)(object)current2).gameObject.SetActive(value: true);
-			}
+			// 4.3 maintains the selected category and filters it through ApplySearch.
+			__instance.ShowCategory(list);
 		};
 		UnityEvent unityEvent = new UnityEvent();
 		unityEvent.AddListener(val8);

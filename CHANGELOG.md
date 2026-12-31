@@ -2,6 +2,10 @@
 
 [Version française](CHANGELOG_FR.md)
 
+## 4.3.0-ml.2
+
+PvZ Fusion 4.3 compatibility, native Sandbox categories, Almanac and initialization fixes. [Release notes](docs/release-4.3.0-ml.2.md).
+
 ## 4.2.0-ml.1
 
 Support for PvZ Fusion 4.2 with MelonLoader 0.7.3. See the [release notes](docs/release-4.2.0-ml.1.md).

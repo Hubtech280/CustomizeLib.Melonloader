@@ -2,6 +2,14 @@
 
 [English version](CHANGELOG.md)
 
+## 4.3.0-ml.2
+
+Compatibilité PvZ Fusion 4.3, catégories natives du Sandbox, Almanach et initialisation. [Notes de version](docs/release-4.3.0-ml.2.md).
+
+## 4.2.0-ml.1
+
+Compatibilité PvZ Fusion 4.2.
+
 ## 4.0.5.2-ml.5 — 2026-10-18
 
 - Mise à jour des références et métadonnées pour PvZ Fusion 4.0.5.2.
